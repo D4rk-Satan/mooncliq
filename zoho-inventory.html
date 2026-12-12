@@ -394,6 +394,19 @@ footer{background:#060C32;color:#A8B7EE}footer a{font-size:14px}
                 box-sizing: border-box !important;
             }
         }
+
+        /* Large desktop scaling */
+        @media (min-width: 1600px) {
+            .wrap { max-width: 1360px; }
+            .hero h1 { font-size: clamp(50px, 3vw, 68px); max-width: min(980px, 90%); }
+        }
+        @media (min-width: 1920px) {
+            .wrap { max-width: 1520px; }
+        }
+        @media (min-width: 2560px) {
+            .wrap { max-width: 1840px; }
+            .hero h1 { font-size: clamp(60px, 2.6vw, 80px); }
+        }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Zoho Inventory", "description": "Authorised Zoho partner for Zoho Inventory setup: multi-warehouse stock, barcode scanning, reorder alerts and Shopify sync, connected to Zoho Books and CRM.", "url": "https://mooncliq.com/zoho-inventory", "provider": {"@type": "ProfessionalService", "name": "MoonCliq", "url": "https://mooncliq.com/", "telephone": "+91-99986-63338", "email": "hello@mooncliq.com"}, "areaServed": ["India", "United Kingdom", "United States", "United Arab Emirates"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Zoho Inventory support multiple warehouses?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can track stock by warehouse and transfer items between locations."}}, {"@type": "Question", "name": "Can it sync with Shopify?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We connect Shopify so orders and stock levels update between both systems."}}, {"@type": "Question", "name": "Can we use barcode scanners?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We set up barcode and scanning workflows for receiving, picking and counting."}}, {"@type": "Question", "name": "How is it different from Zoho Books?", "acceptedAnswer": {"@type": "Answer", "text": "Books handles accounting, while Inventory handles stock and orders. They work together, and we connect them."}}, {"@type": "Question", "name": "How long does implementation take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 2-4 weeks, depending on items, warehouses and integrations."}}]}</script>

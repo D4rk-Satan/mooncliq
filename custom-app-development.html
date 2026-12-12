@@ -394,6 +394,19 @@ footer{background:#060C32;color:#A8B7EE}footer a{font-size:14px}
                 box-sizing: border-box !important;
             }
         }
+
+        /* Large desktop scaling */
+        @media (min-width: 1600px) {
+            .wrap { max-width: 1360px; }
+            .hero h1 { font-size: clamp(50px, 3vw, 68px); max-width: min(980px, 90%); }
+        }
+        @media (min-width: 1920px) {
+            .wrap { max-width: 1520px; }
+        }
+        @media (min-width: 2560px) {
+            .wrap { max-width: 1840px; }
+            .hero h1 { font-size: clamp(60px, 2.6vw, 80px); }
+        }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Custom App Development", "description": "Custom web and mobile app development with Next.js, React, Node.js and PostgreSQL. Scoped quotes, milestone delivery and Zoho integrations worldwide.", "url": "https://mooncliq.com/custom-app-development", "provider": {"@type": "ProfessionalService", "name": "MoonCliq", "url": "https://mooncliq.com/", "telephone": "+91-99986-63338", "email": "hello@mooncliq.com"}, "areaServed": ["India", "United Kingdom", "United States", "United Arab Emirates"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a custom app cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on features, users and integrations. After a free discovery call you receive a fixed-scope quote with milestone-based payments."}}, {"@type": "Question", "name": "How long does development take?", "acceptedAnswer": {"@type": "Answer", "text": "Timelines depend on scope. We deliver a focused first version in phases, so you can start using it early."}}, {"@type": "Question", "name": "Who owns the code?", "acceptedAnswer": {"@type": "Answer", "text": "Ownership and licence terms are agreed in writing before the project starts."}}, {"@type": "Question", "name": "Should I use Zoho Creator or custom code?", "acceptedAnswer": {"@type": "Answer", "text": "Creator suits workflow and data apps and is faster to deliver. Custom code suits complex interfaces and high scale. We recommend the right fit."}}, {"@type": "Question", "name": "Do you provide support after launch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We offer maintenance plans for updates, fixes and improvements."}}]}</script>

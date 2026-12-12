@@ -394,6 +394,19 @@ footer{background:#060C32;color:#A8B7EE}footer a{font-size:14px}
                 box-sizing: border-box !important;
             }
         }
+
+        /* Large desktop scaling */
+        @media (min-width: 1600px) {
+            .wrap { max-width: 1360px; }
+            .hero h1 { font-size: clamp(50px, 3vw, 68px); max-width: min(980px, 90%); }
+        }
+        @media (min-width: 1920px) {
+            .wrap { max-width: 1520px; }
+        }
+        @media (min-width: 2560px) {
+            .wrap { max-width: 1840px; }
+            .hero h1 { font-size: clamp(60px, 2.6vw, 80px); }
+        }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MoonCliq", "legalName": "Kshiv", "url": "https://mooncliq.com/", "logo": "https://mooncliq.com/assets/logo.png", "address": {"@type": "PostalAddress", "streetAddress": "Homeland City, 408, University Rd, Piplod", "addressLocality": "Surat", "addressRegion": "Gujarat", "postalCode": "395007", "addressCountry": "IN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "About MoonCliq", "url": "https://mooncliq.com/about"}</script>

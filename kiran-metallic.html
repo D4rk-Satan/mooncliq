@@ -472,7 +472,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 text-align: center !important;
             }
         }
-    </style>
+    
+        /* Large desktop scaling */
+        @media (min-width: 1600px) {
+            .wrap { max-width: 1360px; }
+            .hero h1 { font-size: clamp(50px, 3vw, 68px); max-width: min(980px, 90%); }
+        }
+        @media (min-width: 1920px) {
+            .wrap { max-width: 1520px; }
+        }
+        @media (min-width: 2560px) {
+            .wrap { max-width: 1840px; }
+            .hero h1 { font-size: clamp(60px, 2.6vw, 80px); }
+        }
+</style>
 </head>
 
 <body>

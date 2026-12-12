@@ -394,6 +394,19 @@ footer{background:#060C32;color:#A8B7EE}footer a{font-size:14px}
                 box-sizing: border-box !important;
             }
         }
+
+        /* Large desktop scaling */
+        @media (min-width: 1600px) {
+            .wrap { max-width: 1360px; }
+            .hero h1 { font-size: clamp(50px, 3vw, 68px); max-width: min(980px, 90%); }
+        }
+        @media (min-width: 1920px) {
+            .wrap { max-width: 1520px; }
+        }
+        @media (min-width: 2560px) {
+            .wrap { max-width: 1840px; }
+            .hero h1 { font-size: clamp(60px, 2.6vw, 80px); }
+        }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "WhatsApp Automation", "description": "Official WhatsApp Business Cloud API setup, broadcasts, chatbots, shared inbox and CRM sync. Meta Tech Provider. Strongest for India, UAE, UK and Europe.", "url": "https://mooncliq.com/whatsapp-automation", "provider": {"@type": "ProfessionalService", "name": "MoonCliq", "url": "https://mooncliq.com/", "telephone": "+91-99986-63338", "email": "hello@mooncliq.com"}, "areaServed": ["India", "United Kingdom", "United States", "United Arab Emirates"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official WhatsApp API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We are a Meta Tech Provider and set up the official WhatsApp Business Cloud API."}}, {"@type": "Question", "name": "Do customers need to opt in?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WhatsApp requires customer consent for business messages, and we set up opt-in flows that follow its policies."}}, {"@type": "Question", "name": "Can I keep my existing number?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes, but the number must be eligible for the API. We check it and guide the migration."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Costs include Meta messaging charges and our setup fee. We explain both in your quote."}}, {"@type": "Question", "name": "Which countries is it best for?", "acceptedAnswer": {"@type": "Answer", "text": "It works worldwide and is strongest in India, the Middle East, the UK and Europe. In the US it is usually an add-on channel."}}]}</script>

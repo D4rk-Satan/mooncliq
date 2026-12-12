@@ -394,6 +394,19 @@ footer{background:#060C32;color:#A8B7EE}footer a{font-size:14px}
                 box-sizing: border-box !important;
             }
         }
+
+        /* Large desktop scaling */
+        @media (min-width: 1600px) {
+            .wrap { max-width: 1360px; }
+            .hero h1 { font-size: clamp(50px, 3vw, 68px); max-width: min(980px, 90%); }
+        }
+        @media (min-width: 1920px) {
+            .wrap { max-width: 1520px; }
+        }
+        @media (min-width: 2560px) {
+            .wrap { max-width: 1840px; }
+            .hero h1 { font-size: clamp(60px, 2.6vw, 80px); }
+        }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tally to Zoho Books Migration: A Step-by-Step Guide for Indian Businesses", "datePublished": "2026-11-25", "dateModified": "2026-11-25", "author": {"@type": "Organization", "name": "MoonCliq"}, "publisher": {"@type": "Organization", "name": "MoonCliq", "url": "https://mooncliq.com/"}, "mainEntityOfPage": "https://mooncliq.com/blog/tally-to-zoho-books-migration"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a Tally to Zoho Books migration take?", "acceptedAnswer": {"@type": "Answer", "text": "Most standard migrations take 2-3 weeks including a parallel-run period. Larger or multi-branch data takes longer."}}, {"@type": "Question", "name": "Should I migrate mid-year or at the start of the financial year?", "acceptedAnswer": {"@type": "Answer", "text": "Many businesses prefer the start of a financial year for a clean cut-over, but mid-year migration is possible with accurate opening balances."}}, {"@type": "Question", "name": "Will I lose my Tally data?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep your Tally data as an archive. We migrate masters and balances and verify the trial balance before go-live."}}]}</script>
