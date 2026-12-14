@@ -1549,6 +1549,21 @@
                         return;
                     }
                     var msg = getLeadMsg();
+                    fetch('/api/contact', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            email: userEmail ? userEmail.value.trim() : '',
+                            phone: phone,
+                            country: userCountry ? userCountry.value : '',
+                            service: userService ? userService.value : '',
+                            page: 'index'
+                        })
+                    }).catch(function () { });
                     var formBox = btnCallback.closest('div');
                     if (formBox) {
                         formBox.innerHTML = [
