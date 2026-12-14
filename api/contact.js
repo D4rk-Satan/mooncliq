@@ -32,50 +32,75 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please provide your name, email, or phone number.' });
   }
 
+  const web3Key = process.env.WEB3FORMS_ACCESS_KEY;
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error('Missing RESEND_API_KEY environment variable');
+  if (!web3Key && !apiKey) {
+    console.error('Missing WEB3FORMS_ACCESS_KEY or RESEND_API_KEY environment variable');
     return res.status(500).json({ error: 'Email service not configured' });
   }
 
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'MoonCliq Leads <onboarding@resend.dev>';
-  const toEmail = process.env.RESEND_TO_EMAIL || 'hello@mooncliq.com';
-
-  const htmlRows = [
-    ['Name', name],
-    ['Work Email', email],
-    ['Phone / WhatsApp', phone],
-    ['Country', country],
-    ['Service Needed', service],
-    ['Currently Using', currentSystem],
-    ['Source Page', page],
-    ['Message', message],
-  ]
-    .filter(([, val]) => val)
-    .map(
-      ([label, val]) =>
-        `<tr><td style="padding:8px 12px;border:1px solid #e5e7eb;font-weight:600;color:#1b1446;background:#f9fafb;width:160px">${escapeHtml(label)}</td><td style="padding:8px 12px;border:1px solid #e5e7eb;color:#111827">${escapeHtml(val)}</td></tr>`
-    )
-    .join('');
-
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: email || undefined,
-        subject: `New Lead (${service || page}): ${name || phone || email}`,
-        html: `<div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto">
-          <h2 style="color:#1B1446;margin-bottom:16px">New Lead from MoonCliq.com</h2>
-          <table style="width:100%;border-collapse:collapse;font-size:14px">${htmlRows}</table>
-        </div>`,
-      }),
-    });
+    let response;
+    if (web3Key) {
+      response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3Key,
+          subject: `New Lead (${service || page}): ${name || phone || email}`,
+          from_name: 'MoonCliq Website',
+          replyto: email || undefined,
+          name,
+          email,
+          phone,
+          country,
+          service,
+          current_system: currentSystem,
+          page,
+          message,
+        }),
+      });
+    } else {
+      const fromEmail = process.env.RESEND_FROM_EMAIL || 'MoonCliq Leads <onboarding@resend.dev>';
+      const toEmail = process.env.RESEND_TO_EMAIL || 'hello@mooncliq.com';
+      const htmlRows = [
+        ['Name', name],
+        ['Work Email', email],
+        ['Phone / WhatsApp', phone],
+        ['Country', country],
+        ['Service Needed', service],
+        ['Currently Using', currentSystem],
+        ['Source Page', page],
+        ['Message', message],
+      ]
+        .filter(([, val]) => val)
+        .map(
+          ([label, val]) =>
+            `<tr><td style="padding:8px 12px;border:1px solid #e5e7eb;font-weight:600;color:#1b1446;background:#f9fafb;width:160px">${escapeHtml(label)}</td><td style="padding:8px 12px;border:1px solid #e5e7eb;color:#111827">${escapeHtml(val)}</td></tr>`
+        )
+        .join('');
+
+      response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: email || undefined,
+          subject: `New Lead (${service || page}): ${name || phone || email}`,
+          html: `<div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto">
+            <h2 style="color:#1B1446;margin-bottom:16px">New Lead from MoonCliq.com</h2>
+            <table style="width:100%;border-collapse:collapse;font-size:14px">${htmlRows}</table>
+          </div>`,
+        }),
+      });
+    }
 
     if (!response.ok) {
       const errText = await response.text();
