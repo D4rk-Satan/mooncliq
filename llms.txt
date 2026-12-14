@@ -6,6 +6,7 @@ MoonCliq specializes in end-to-end Zoho implementations, WhatsApp Business API w
 
 ## Core Services
 
+- [Zoho Data Migration](https://mooncliq.com/zoho-data-migration): Clean, verified migration of customers, items, opening balances, transactions, and deals from Tally, QuickBooks, Xero, Excel, or HubSpot into Zoho.
 - [Zoho CRM Implementation](https://mooncliq.com/zoho-crm): Custom sales pipelines, lead routing, blueprint automations, and omni-channel communication.
 - [Zoho Books & Accounting](https://mooncliq.com/zoho-books): GST compliance, automated invoicing, e-invoicing, e-way bills, and seamless Tally to Zoho migration.
 - [Zoho Inventory Setup](https://mooncliq.com/zoho-inventory): Multi-warehouse management, order fulfillment, stock sync across Amazon/Flipkart/Shopify.
