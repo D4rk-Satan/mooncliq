@@ -1536,6 +1536,13 @@
                 btnWhatsApp.addEventListener('click', function (e) {
                     var msg = getLeadMsg();
                     btnWhatsApp.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        event: 'generate_lead',
+                        lead_method: 'whatsapp_click',
+                        service: userService ? userService.value : '',
+                        page: window.location.pathname
+                    });
                 });
             }
 
@@ -1548,6 +1555,13 @@
                         if (userName) userName.focus();
                         return;
                     }
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        event: 'generate_lead',
+                        lead_method: 'callback_form',
+                        service: userService ? userService.value : '',
+                        page: window.location.pathname
+                    });
                     var msg = getLeadMsg();
                     fetch('/api/contact', {
                         method: 'POST',

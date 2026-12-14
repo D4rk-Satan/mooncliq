@@ -1431,6 +1431,23 @@
         })();
     </script>
 
+<script>
+(function(){
+  window.dataLayer = window.dataLayer || [];
+  document.addEventListener('submit', function(e){
+    if(e.target && e.target.matches('form[action="/api/contact"]')){
+      var svc = e.target.querySelector('[name="service"]');
+      window.dataLayer.push({event:'generate_lead',lead_method:'contact_form',service:svc?svc.value:'',page:window.location.pathname});
+    }
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+    if(a){
+      window.dataLayer.push({event:'generate_lead',lead_method:'whatsapp_click',page:window.location.pathname});
+    }
+  });
+})();
+</script>
 </body>
 
 </html>
