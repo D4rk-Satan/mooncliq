@@ -32,16 +32,58 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please provide your name, email, or phone number.' });
   }
 
+  const brevoKey = process.env.BREVO_API_KEY;
   const web3Key = process.env.WEB3FORMS_ACCESS_KEY;
   const apiKey = process.env.RESEND_API_KEY;
-  if (!web3Key && !apiKey) {
-    console.error('Missing WEB3FORMS_ACCESS_KEY or RESEND_API_KEY environment variable');
+  if (!brevoKey && !web3Key && !apiKey) {
+    console.error('Missing BREVO_API_KEY, WEB3FORMS_ACCESS_KEY, or RESEND_API_KEY');
     return res.status(500).json({ error: 'Email service not configured' });
   }
 
+  const toEmail = process.env.CONTACT_TO_EMAIL || process.env.RESEND_TO_EMAIL || 'hello@mooncliq.com';
+  const subjectLine = `New Lead (${service || page}): ${name || phone || email}`;
+
+  const htmlRows = [
+    ['Name', name],
+    ['Work Email', email],
+    ['Phone / WhatsApp', phone],
+    ['Country', country],
+    ['Service Needed', service],
+    ['Currently Using', currentSystem],
+    ['Source Page', page],
+    ['Message', message],
+  ]
+    .filter(([, val]) => val)
+    .map(
+      ([label, val]) =>
+        `<tr><td style="padding:8px 12px;border:1px solid #e5e7eb;font-weight:600;color:#1b1446;background:#f9fafb;width:160px">${escapeHtml(label)}</td><td style="padding:8px 12px;border:1px solid #e5e7eb;color:#111827">${escapeHtml(val)}</td></tr>`
+    )
+    .join('');
+  const emailHtml = `<div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto">
+    <h2 style="color:#1B1446;margin-bottom:16px">New Lead from MoonCliq.com</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:14px">${htmlRows}</table>
+  </div>`;
+
   try {
     let response;
-    if (web3Key) {
+    if (brevoKey) {
+      const senderEmail = process.env.BREVO_SENDER_EMAIL || toEmail;
+      response = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+          'api-key': brevoKey,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          sender: { name: 'MoonCliq Website', email: senderEmail },
+          to: [{ email: toEmail, name: 'MoonCliq Team' }],
+          replyTo: email ? { email, name: name || email } : undefined,
+          subject: subjectLine,
+          htmlContent: emailHtml,
+        }),
+      });
+    } else if (web3Key) {
       response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
@@ -50,7 +92,7 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           access_key: web3Key,
-          subject: `New Lead (${service || page}): ${name || phone || email}`,
+          subject: subjectLine,
           from_name: 'MoonCliq Website',
           replyto: email || undefined,
           name,
@@ -65,24 +107,6 @@ export default async function handler(req, res) {
       });
     } else {
       const fromEmail = process.env.RESEND_FROM_EMAIL || 'MoonCliq Leads <onboarding@resend.dev>';
-      const toEmail = process.env.RESEND_TO_EMAIL || 'hello@mooncliq.com';
-      const htmlRows = [
-        ['Name', name],
-        ['Work Email', email],
-        ['Phone / WhatsApp', phone],
-        ['Country', country],
-        ['Service Needed', service],
-        ['Currently Using', currentSystem],
-        ['Source Page', page],
-        ['Message', message],
-      ]
-        .filter(([, val]) => val)
-        .map(
-          ([label, val]) =>
-            `<tr><td style="padding:8px 12px;border:1px solid #e5e7eb;font-weight:600;color:#1b1446;background:#f9fafb;width:160px">${escapeHtml(label)}</td><td style="padding:8px 12px;border:1px solid #e5e7eb;color:#111827">${escapeHtml(val)}</td></tr>`
-        )
-        .join('');
-
       response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -93,11 +117,8 @@ export default async function handler(req, res) {
           from: fromEmail,
           to: [toEmail],
           reply_to: email || undefined,
-          subject: `New Lead (${service || page}): ${name || phone || email}`,
-          html: `<div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto">
-            <h2 style="color:#1B1446;margin-bottom:16px">New Lead from MoonCliq.com</h2>
-            <table style="width:100%;border-collapse:collapse;font-size:14px">${htmlRows}</table>
-          </div>`,
+          subject: subjectLine,
+          html: emailHtml,
         }),
       });
     }
