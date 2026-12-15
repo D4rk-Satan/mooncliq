@@ -26,6 +26,7 @@ MoonCliq specializes in end-to-end Zoho implementations, WhatsApp Business API w
 
 - [Case Studies Hub](https://mooncliq.com/case-studies): Real business transformations across manufacturing, retail, and professional services.
 - [The OZ Studio](https://mooncliq.com/the-oz-studio): Architecture and interior design workflow automation with Zoho and cloud tools.
+- [The SM Company](https://mooncliq.com/the-sm-company): Integrated cleaning, hygiene, and laundry solutions running connected billing, stock, and custom workflows with Zoho Books, Advanced Inventory, and Zoho Creator.
 - [Kiran Metallic](https://mooncliq.com/kiran-metallic): Manufacturing and industrial yarn process automation and inventory tracking.
 
 ## Insights & Guides
